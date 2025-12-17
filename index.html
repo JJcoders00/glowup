@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glow Up Unisex Beauty Parlour - Muthalakodam</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-gold: #D4AF37;
+            --secondary-gold: #AA8C2C;
+            --dark-bg: #0a0a0a;
+            --card-bg: #111111;
+            --text-light: #f5f5f5;
+            --text-gray: #a0a0a0;
+            --glow-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            overflow-x: hidden;
+            cursor: none; /* Custom cursor */
+        }
+
+        /* Custom Cursor */
+        .cursor {
+            width: 20px;
+            height: 20px;
+            border: 1px solid var(--primary-gold);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.1s;
+            mix-blend-mode: difference;
+        }
+        .cursor-dot {
+            width: 4px;
+            height: 4px;
+            background: var(--primary-gold);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .gold-text {
+            color: var(--primary-gold);
+            background: linear-gradient(to right, #BF953F, #FCF6BA, #B38728, #FBF5B7, #AA771C);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 10px rgba(191, 149, 63, 0.3);
+        }
+
+        /* Loader */
+        .loader-wrapper {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--dark-bg);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            transition: opacity 0.5s ease;
+        }
+        .loader-text {
+            font-size: 3rem;
+            letter-spacing: 5px;
+            animation: glowPulse 2s infinite;
+        }
+
+        /* Navbar */
+        nav {
+            position: fixed;
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            transition: 0.3s;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            transition: 0.3s;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--primary-gold);
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-toggle {
+            display: none;
+            color: var(--primary-gold);
+            font-size: 1.5rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            width: 100%;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1560066984-138dadb4c035?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            z-index: 2;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 5rem;
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-gray);
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-btn {
+            padding: 15px 40px;
+            background: transparent;
+            border: 2px solid var(--primary-gold);
+            color: var(--primary-gold);
+            font-family: 'Poppins', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: none;
+            position: relative;
+            overflow: hidden;
+            transition: 0.4s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .cta-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--primary-gold);
+            transition: 0.4s;
+            z-index: -1;
+        }
+
+        .cta-btn:hover::before {
+            left: 0;
+        }
+
+        .cta-btn:hover {
+            color: var(--dark-bg);
+            box-shadow: 0 0 30px var(--primary-gold);
+        }
+
+        /* Floating Particles */
+        .particle {
+            position: absolute;
+            background: var(--primary-gold);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: float 15s infinite linear;
+        }
+
+        /* About Section */
+        .section {
+            padding: 100px 50px;
+            position: relative;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-img-wrapper {
+            position: relative;
+        }
+
+        .about-img {
+            width: 100%;
+            border-radius: 5px;
+            filter: grayscale(20%);
+            transition: 0.5s;
+        }
+
+        .about-img:hover {
+            filter: grayscale(0%);
+            transform: scale(1.02);
+            box-shadow: var(--glow-shadow);
+        }
+
+        .about-text h2 {
+            font-size: 3rem;
+            margin-bottom: 30px;
+        }
+
+        .about-text p {
+            color: var(--text-gray);
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+
+        /* Services Section */
+        .services {
+            background-color: #0f0f0f;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .section-header h2 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: var(--card-bg);
+            padding: 40px 30px;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: 0.4s;
+            position: relative;
+            overflow: hidden;
+            group: hover;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary-gold);
+            box-shadow: var(--glow-shadow);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            color: var(--primary-gold);
+            margin-bottom: 25px;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .service-card p {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* Gallery Parallax */
+        .gallery-wrapper {
+            columns: 3 300px;
+            column-gap: 20px;
+            padding: 20px;
+        }
+
+        .gallery-item {
+            break-inside: avoid;
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            cursor: none;
+        }
+
+        .gallery-img {
+            width: 100%;
+            display: block;
+            transition: transform 0.8s ease;
+        }
+
+        .gallery-item:hover .gallery-img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: 0.3s;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1522337660859-02fbefca4702?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-attachment: fixed;
+            text-align: center;
+        }
+
+        .testimonial-slider {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .testimonial-card {
+            padding: 40px;
+            border: 1px solid var(--primary-gold);
+            background: rgba(10,10,10,0.8);
+            backdrop-filter: blur(5px);
+            margin: 20px;
+        }
+
+        .stars {
+            color: var(--primary-gold);
+            margin-bottom: 20px;
+        }
+
+        .quote {
+            font-size: 1.2rem;
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+
+        .author {
+            font-weight: 700;
+            color: var(--primary-gold);
+        }
+
+        /* Contact Section */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+        }
+
+        .contact-info {
+            background: #151515;
+            padding: 80px 50px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .info-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(212, 175, 55, 0.1);
+            color: var(--primary-gold);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 20px;
+            font-size: 1.2rem;
+        }
+
+        .map-wrapper {
+            width: 100%;
+            height: 100%;
+            min-height: 400px;
+        }
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            filter: grayscale(100%) invert(92%) contrast(83%);
+        }
+
+        /* Footer */
+        footer {
+            background: #050505;
+            padding: 40px 20px;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .social-links {
+            margin-bottom: 20px;
+        }
+
+        .social-links a {
+            color: var(--text-light);
+            font-size: 1.5rem;
+            margin: 0 15px;
+            transition: 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--primary-gold);
+            transform: translateY(-5px);
+        }
+
+        /* Floating Action Button */
+        .fab-container {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .fab {
+            width: 60px;
+            height: 60px;
+            background: var(--primary-gold);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #000;
+            font-size: 1.5rem;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+            cursor: none;
+            transition: 0.3s;
+            text-decoration: none;
+            animation: pulse 2s infinite;
+        }
+
+        .fab:hover {
+            transform: scale(1.1);
+        }
+
+        /* Animations */
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            50% { opacity: 0.5; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+
+        @keyframes glowPulse {
+            0% { text-shadow: 0 0 10px rgba(212, 175, 55, 0.2); opacity: 0.5; }
+            50% { text-shadow: 0 0 30px rgba(212, 175, 55, 0.8), 0 0 10px white; opacity: 1; }
+            100% { text-shadow: 0 0 10px rgba(212, 175, 55, 0.2); opacity: 0.5; }
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(212, 175, 55, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 3rem; }
+            .about-grid { grid-template-columns: 1fr; }
+            .contact-container { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+            .nav-toggle { display: block; }
+            .cursor, .cursor-dot { display: none; } /* Disable custom cursor on touch */
+            body { cursor: auto; }
+            .cta-btn, .fab { cursor: pointer; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Custom Cursor -->
+    <div class="cursor"></div>
+    <div class="cursor-dot"></div>
+
+    <!-- Loader -->
+    <div class="loader-wrapper">
+        <div class="loader-text gold-text">GLOW UP</div>
+    </div>
+
+    <!-- Floating Actions -->
+    <div class="fab-container">
+        <a href="tel:+914862222222" class="fab"><i class="fas fa-phone"></i></a>
+        <a href="https://wa.me/910000000000" class="fab"><i class="fab fa-whatsapp"></i></a>
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo gold-text">GLOW UP</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="nav-toggle">
+            <i class="fas fa-bars"></i>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div id="particles"></div>
+        <div class="hero-content">
+            <h1 class="gold-text" data-aos="fade-up" data-aos-duration="1500">Discover Your Glow</h1>
+            <p data-aos="fade-up" data-aos-delay="300">Unisex Beauty Parlour in Muthalakodam. Experience luxury, style, and perfection.</p>
+            <a href="#contact" class="cta-btn" data-aos="fade-up" data-aos-delay="600">Book Appointment</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+        <div class="about-grid">
+            <div class="about-img-wrapper" data-aos="fade-right">
+                <!-- Placeholder for Salon Interior -->
+                <img src="https://images.unsplash.com/photo-1633681926022-84c23e8cb2d6?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Glow Up Interior" class="about-img">
+            </div>
+            <div class="about-text" data-aos="fade-left">
+                <h2 class="gold-text">Welcome to <br>Glow Up</h2>
+                <p>Located in the heart of Muthalakodam at the St. George Building, Glow Up Unisex Beauty Parlour is your premier destination for beauty and wellness. We believe that beauty is an art, and you are the canvas.</p>
+                <p>From bridal makeovers to trending haircuts, our expert stylists use premium products to ensure you leave feeling radiant. Join our community of satisfied clients in Idukki.</p>
+                <div style="margin-top: 30px; display: flex; gap: 40px;">
+                    <div>
+                        <h3 class="gold-text">500+</h3>
+                        <p style="font-size: 0.8rem;">Happy Clients</p>
+                    </div>
+                    <div>
+                        <h3 class="gold-text">4.5★</h3>
+                        <p style="font-size: 0.8rem;">Justdial Rating</p>
+                    </div>
+                    <div>
+                        <h3 class="gold-text">10+</h3>
+                        <p style="font-size: 0.8rem;">Years Exp.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="section services">
+        <div class="section-header" data-aos="fade-up">
+            <p style="color: var(--primary-gold); letter-spacing: 3px; text-transform: uppercase;">Our Expertise</p>
+            <h2 class="gold-text">Premium Services</h2>
+        </div>
+        
+        <div class="services-grid">
+            <!-- Hair -->
+            <div class="service-card" data-aos="fade-up" data-aos-delay="100">
+                <i class="fas fa-cut service-icon"></i>
+                <h3>Hair Styling</h3>
+                <p>Trendy cuts, coloring, keratin treatments, and spa for both men and women.</p>
+            </div>
+            
+            <!-- Skin -->
+            <div class="service-card" data-aos="fade-up" data-aos-delay="200">
+                <i class="fas fa-spa service-icon"></i>
+                <h3>Skin Care</h3>
+                <p>Rejuvenating facials, cleanup, threading, and advanced skin treatments.</p>
+            </div>
+            
+            <!-- Bridal -->
+            <div class="service-card" data-aos="fade-up" data-aos-delay="300">
+                <i class="fas fa-ring service-icon"></i>
+                <h3>Bridal Makeup</h3>
+                <p>Complete bridal packages including HD makeup, saree draping, and hair styling.</p>
+            </div>
+            
+            <!-- Grooming -->
+            <div class="service-card" data-aos="fade-up" data-aos-delay="400">
+                <i class="fas fa-user-tie service-icon"></i>
+                <h3>Grooming</h3>
+                <p>Manicure, pedicure, beard styling, and waxing services in a hygienic environment.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section (Masonry) -->
+    <section id="gallery" class="section">
+        <div class="section-header" data-aos="fade-down">
+            <h2 class="gold-text">Our Portfolio</h2>
+            <p>Glimpses of our work and ambiance</p>
+        </div>
+
+        <div class="gallery-wrapper">
+            <!-- Image 1 -->
+            <div class="gallery-item" data-aos="zoom-in">
+                <img src="https://images.unsplash.com/photo-1487412947132-26c5c112a436?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Work 1" class="gallery-img">
+                <div class="gallery-overlay"><i class="fas fa-heart gold-text" style="font-size: 2rem;"></i></div>
+            </div>
+            <!-- Image 2 -->
+            <div class="gallery-item" data-aos="zoom-in" data-aos-delay="100">
+                <img src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Work 2" class="gallery-img">
+                <div class="gallery-overlay"><i class="fas fa-heart gold-text" style="font-size: 2rem;"></i></div>
+            </div>
+            <!-- Image 3 -->
+            <div class="gallery-item" data-aos="zoom-in" data-aos-delay="200">
+                <img src="https://images.unsplash.com/photo-1521590832169-2759f2a9c974?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Work 3" class="gallery-img">
+                <div class="gallery-overlay"><i class="fas fa-heart gold-text" style="font-size: 2rem;"></i></div>
+            </div>
+            <!-- Image 4 -->
+            <div class="gallery-item" data-aos="zoom-in" data-aos-delay="100">
+                <img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Work 4" class="gallery-img">
+                <div class="gallery-overlay"><i class="fas fa-heart gold-text" style="font-size: 2rem;"></i></div>
+            </div>
+            <!-- Image 5 -->
+            <div class="gallery-item" data-aos="zoom-in" data-aos-delay="200">
+                <img src="https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Work 5" class="gallery-img">
+                <div class="gallery-overlay"><i class="fas fa-heart gold-text" style="font-size: 2rem;"></i></div>
+            </div>
+             <!-- Image 6 -->
+             <div class="gallery-item" data-aos="zoom-in" data-aos-delay="300">
+                <img src="https://images.unsplash.com/photo-1522337360705-8754d8a20683?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Work 6" class="gallery-img">
+                <div class="gallery-overlay"><i class="fas fa-heart gold-text" style="font-size: 2rem;"></i></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section testimonials">
+        <div class="section-header">
+            <h2 class="gold-text">Love Notes</h2>
+        </div>
+        <div class="testimonial-slider">
+            <div class="testimonial-card" data-aos="flip-up">
+                <div class="stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p class="quote">"Absolutely the best parlour in Muthalakodam! Their bridal work is stunning and the staff is so friendly."</p>
+                <p class="author">- Anju M.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-container">
+        <div class="contact-info" data-aos="fade-right">
+            <h2 class="gold-text" style="margin-bottom: 40px;">Visit Us</h2>
+            
+            <div class="info-item">
+                <div class="info-icon"><i class="fas fa-map-marker-alt"></i></div>
+                <div>
+                    <h4>Address</h4>
+                    <p style="color: var(--text-gray);">St. George Building, Muthalakodam,<br>Idukki - 685605<br>(Near Muthalakodam Church)</p>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-icon"><i class="fas fa-phone-alt"></i></div>
+                <div>
+                    <h4>Call Us</h4>
+                    <p style="color: var(--text-gray);">+91 999 999 9999 <br><small>(Tap button to call)</small></p>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-icon"><i class="fas fa-clock"></i></div>
+                <div>
+                    <h4>Opening Hours</h4>
+                    <p style="color: var(--text-gray);">Mon - Sun: 9:00 AM - 7:00 PM</p>
+                </div>
+            </div>
+
+            <div class="social-links" style="margin-top: 50px;">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+        
+        <div class="map-wrapper" data-aos="fade-left">
+            <!-- Google Maps Embed Placeholder (Centered on Muthalakodam) -->
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3929.563827663994!2d76.7118!3d9.9231!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b07c40000000001%3A0x0!2zOcKwNTUnMjMuMiJOIDc2wrA0Mic0Mi41IkU!5e0!3m2!1sen!2sin!4v1625638291234!5m2!1sen!2sin" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Glow Up Unisex Beauty Parlour. All Rights Reserved.</p>
+        <p style="font-size: 0.8rem; color: #555; margin-top: 10px;">Designed with ✨ for Muthalakodam</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize Animate On Scroll
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+
+        // Loader
+        window.addEventListener('load', () => {
+            const loader = document.querySelector('.loader-wrapper');
+            setTimeout(() => {
+                loader.style.opacity = '0';
+                setTimeout(() => {
+                    loader.style.display = 'none';
+                }, 500);
+            }, 2000);
+        });
+
+        // Custom Cursor Logic
+        const cursor = document.querySelector('.cursor');
+        const cursorDot = document.querySelector('.cursor-dot');
+
+        document.addEventListener('mousemove', (e) => {
+            cursorDot.style.left = e.clientX + 'px';
+            cursorDot.style.top = e.clientY + 'px';
+            
+            // Add a slight delay to the outer circle for a fluid effect
+            setTimeout(() => {
+                cursor.style.transform = `translate(${e.clientX - 10}px, ${e.clientY - 10}px)`;
+            }, 50);
+        });
+
+        // Hover effect for cursor
+        document.querySelectorAll('a, button, .service-card, .gallery-item').forEach(item => {
+            item.addEventListener('mouseenter', () => {
+                cursor.style.transform = 'scale(2)';
+                cursor.style.borderColor = '#fff';
+                cursor.style.backgroundColor = 'rgba(212, 175, 55, 0.2)';
+            });
+            item.addEventListener('mouseleave', () => {
+                cursor.style.transform = 'scale(1)';
+                cursor.style.borderColor = 'var(--primary-gold)';
+                cursor.style.backgroundColor = 'transparent';
+            });
+        });
+
+        // Create Particles in Hero
+        function createParticles() {
+            const section = document.getElementById('home');
+            for(let i=0; i<30; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                // Random size
+                const size = Math.random() * 5 + 2;
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+                
+                // Random Position
+                particle.style.left = Math.random() * 100 + 'vw';
+                particle.style.top = Math.random() * 100 + 'vh';
+                
+                // Random Animation Duration
+                particle.style.animationDuration = Math.random() * 10 + 10 + 's';
+                
+                section.appendChild(particle);
+            }
+        }
+        createParticles();
+
+    </script>
+</body>
+</html>
